@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Evaluasi Calon Pengurus ASA Jiwa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .progress-fill {
+            transition: width 0.5s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .star-rating {
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-rating.active,
+        .star-rating:hover {
+            color: #fbbf24;
+        }
+        .position-checkbox {
+            transition: all 0.2s;
+        }
+        .position-checkbox:checked + label {
+            background-color: #7c3aed;
+            color: white;
+            border-color: #7c3aed;
+        }
+        .status-badge {
+            transition: all 0.3s ease;
+        }
+        .score-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-heart text-3xl"></i>
+                    <h1 class="text-2xl font-bold">Sistem Evaluasi Calon Pengurus ASA Jiwa</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showSection('home')" class="hover:text-purple-200 transition">Beranda</a>
+                    <a href="#" onclick="showSection('register')" class="hover:text-purple-200 transition">Daftar</a>
+                    <a href="#" onclick="showSection('evaluation')" class="hover:text-purple-200 transition">Evaluasi</a>
+                    <a href="#" onclick="showSection('admin')" class="hover:text-purple-200 transition">Admin Panel</a>
+                    <a href="#" onclick="showSection('dashboard')" class="hover:text-purple-200 transition">Dashboard</a>
+                </nav>
+                <button onclick="toggleMobileMenu()" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden bg-purple-700 text-white p-4">
+        <a href="#" onclick="showSection('home')" class="block py-2 hover:text-purple-200">Beranda</a>
+        <a href="#" onclick="showSection('register')" class="block py-2 hover:text-purple-200">Daftar</a>
+        <a href="#" onclick="showSection('evaluation')" class="block py-2 hover:text-purple-200">Evaluasi</a>
+        <a href="#" onclick="showSection('admin')" class="block py-2 hover:text-purple-200">Admin Panel</a>
+        <a href="#" onclick="showSection('dashboard')" class="block py-2 hover:text-purple-200">Dashboard</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="homeSection" class="fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Selamat Datang di Sistem Evaluasi ASA Jiwa</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Platform profesional untuk menilai dan menyeleksi calon pengurus ASA Jiwa dengan penilaian otomatis dan manual.
+                </p>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Penilaian Otomatis</h3>
+                    <p class="text-gray-600">Sistem langsung menilai berdasarkan kriteria yang ditetapkan.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Essay Pendek</h3>
+                    <p class="text-gray-600">Evaluasi essay kandidat untuk menilai kemampuan menulis.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Motivasi & Komitmen</h3>
+                    <p class="text-gray-600">Analisis motivasi dan tingkat komitmen kandidat.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Status Tahap 1</h3>
+                    <p class="text-gray-600">Admin bisa menentukan lolos/tidak lolos tahap pertama.</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg p-8 text-white text-center">
+                <h3 class="text-2xl font-bold mb-4">Siap untuk Memulai?</h3>
+                <p class="mb-6">Pilih aksi yang ingin Anda lakukan:</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button onclick="showSection('register')" class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition">
+                        <i class="fas fa-user-plus mr-2"></i>Daftar sebagai Kandidat
+                    </button>
+                    <button onclick="showSection('evaluation')" class="bg-purple-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-900 transition">
+                        <i class="fas fa-clipboard-check mr-2"></i>Mulai Evaluasi
+                    </button>
+                    <button onclick="showSection('admin')" class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition">
+                        <i class="fas fa-user-shield mr-2"></i>Admin Panel
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registerSection" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Formulir Pendaftaran Calon Pengurus</h2>
+                
+                <form id="registrationForm" class="bg-white rounded-lg shadow-lg p-8">
+                    <!-- Personal Information -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-user mr-2"></i>Informasi Pribadi
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nama Lengkap</label>
+                                <input type="text" name="fullName" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nomor Telepon</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Position Selection -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-briefcase mr-2"></i>Pilih Posisi (Maksimal 2)
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4">Silakan pilih 1 atau 2 posisi yang Anda minati:</p>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="relative">
+                                <input type="checkbox" id="pos1" name="positions" value="Public Relations & Media" class="position-checkbox absolute opacity-0">
+                                <label for="pos1" class="block px-4 py-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 transition text-center">
+                                    <i class="fas fa-bullhorn mb-2 block text-purple-600"></i>
+                                    Public Relations & Media
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="pos2" name="positions" value="Program & Edukasi" class="position-checkbox absolute opacity-0">
+                                <label for="pos2" class="block px-4 py-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 transition text-center">
+                                    <i class="fas fa-graduation-cap mb-2 block text-purple-600"></i>
+                                    Program & Edukasi
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="pos3" name="positions" value="Volunteer & Relawan" class="position-checkbox absolute opacity-0">
+                                <label for="pos3" class="block px-4 py-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 transition text-center">
+                                    <i class="fas fa-hands-helping mb-2 block text-purple-600"></i>
+                                    Volunteer & Relawan
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="pos4" name="positions" value="Kreatif & Desain" class="position-checkbox absolute opacity-0">
+                                <label for="pos4" class="block px-4 py-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 transition text-center">
+                                    <i class="fas fa-palette mb-2 block text-purple-600"></i>
+                                    Kreatif & Desain
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="checkbox" id="pos5" name="positions" value="Fundraising & Kemitraan" class="position-checkbox absolute opacity-0">
+                                <label for="pos5" class="block px-4 py-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 transition text-center">
+                                    <i class="fas fa-handshake mb-2 block text-purple-600"></i>
+                                    Fundraising & Kemitraan
+                                </label>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Jumlah posisi terpilih: <span id="positionCount">0</span>/2</p>
+                    </div>
+
+                    <!-- Short Essay -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-file-alt mr-2"></i>Essay Pendek
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Tuliskan essay pendek (maks 500 kata) tentang: "Peran Penting ASA Jiwa dalam Membangun Karakter Mahasiswa"</label>
+                            <textarea name="essay" rows="6" maxlength="3000" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500"></textarea>
+                            <p class="text-sm text-gray-500 mt-1">Karakter tersisa: <span id="essayCount">500</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Motivation -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-fire mr-2"></i>Motivasi
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Apa motivasi utama Anda ingin menjadi pengurus ASA Jiwa?</label>
+                            <textarea name="motivation" rows="4" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Commitment and Readiness -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-handshake mr-2"></i>Komitmen dan Kesiapan
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Bagaimana Anda akan menjaga komitmen sebagai pengurus?</label>
+                            <textarea name="commitment" rows="4" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Seberapa siap Anda menghadapi tantangan sebagai pengurus?</label>
+                            <textarea name="readiness" rows="4" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-purple-600">
+                            <i class="fas fa-briefcase mr-2"></i>Pengalaman
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Pengalaman organisasi sebelumnya (jika ada)</label>
+                            <textarea name="experience" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Keahlian yang relevan dengan posisi</label>
+                            <input type="text" name="skills" placeholder="Contoh: Public Speaking, Manajemen Event, dll" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pendaftaran
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Evaluation Section -->
+        <section id="evaluationSection" class="hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Evaluasi Kandidat</h2>
+                
+                <div id="candidatesList" class="grid gap-6">
+                    <!-- Candidates will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="adminSection" class="hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Admin Panel - Kelola Kandidat</h2>
+                
+                <!-- Filter Tabs -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterCandidates('all')" class="filter-tab px-4 py-2 rounded-lg bg-purple-600 text-white">Semua</button>
+                        <button onclick="filterCandidates('pending')" class="filter-tab px-4 py-2 rounded-lg bg-gray-200 text-gray-700">Menunggu</button>
+                        <button onclick="filterCandidates('passed')" class="filter-tab px-4 py-2 rounded-lg bg-gray-200 text-gray-700">Lolos Tahap 1</button>
+                        <button onclick="filterCandidates('failed')" class="filter-tab px-4 py-2 rounded-lg bg-gray-200 text-gray-700">Tidak Lolos</button>
+                    </div>
+                </div>
+                
+                <div id="adminCandidatesList" class="grid gap-6">
+                    <!-- Admin candidates list will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Dashboard Evaluasi</h2>
+                
+                <!-- Statistics -->
+                <div class="grid md:grid-cols-5 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Total Kandidat</p>
+                                <p class="text-3xl font-bold text-purple-600" id="totalCandidates">0</p>
+                            </div>
+                            <i class="fas fa-users text-4xl text-purple-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Sudah Dievaluasi</p>
+                                <p class="text-3xl font-bold text-green-600" id="evaluatedCandidates">0</p>
+                            </div>
+                            <i class="fas fa-check-circle text-4xl text-green-200"></i>
+                        </div>
+      </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Lolos Tahap 1</p>
+                                <p class="text-3xl font-bold text-blue-600" id="passedCandidates">0</p>
+                            </div>
+                            <i class="fas fa-thumbs-up text-4xl text-blue-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Tidak Lolos</p>
+                                <p class="text-3xl font-bold text-red-600" id="failedCandidates">0</p>
+                            </div>
+                            <i class="fas fa-thumbs-down text-4xl text-red-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Rata-rata Nilai</p>
+                                <p class="text-3xl font-bold text-orange-600" id="averageScore">0</p>
+                            </div>
+                            <i class="fas fa-chart-line text-4xl text-orange-200"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">Progress Evaluasi</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div id="progressBar" class="progress-fill bg-purple-600 h-4 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2"><span id="progressText">0%</span> kandidat telah dievaluasi</p>
+                </div>
+
+                <!-- Top Candidates -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Kandidat Terbaik</h3>
+                    <div id="topCandidates" class="space-y-4">
+                        <!-- Top candidates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+            <div class="text-center">
+                <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Berhasil!</h3>
+                <p class="text-gray-600 mb-6" id="successMessage">Pendaftaran Anda telah berhasil dikirim.</p>
+                <button onclick="closeModal()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+            <div class="text-center">
+                <i class="fas fa-exclamation-triangle text-6xl text-yellow-500 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Konfirmasi</h3>
+                <p class="text-gray-600 mb-6" id="confirmMessage">Apakah Anda yakin ingin menghapus kandidat ini?</p>
+                <div class="flex gap-4 justify-center">
+                    <button onclick="closeConfirmModal()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                        Batal
+                    </button>
+                    <button onclick="confirmAction()" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">
+                        Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        let candidates = JSON.parse(localStorage.getItem('candidates')) || [];
+        let currentSection = 'home';
+        let currentFilter = 'all';
+        let deleteCandidateId = null;
+
+        // Show section
+        function showSection(section) {
+            const sections = ['home', 'register', 'evaluation', 'admin', 'dashboard'];
+            sections.forEach(s => {
+                document.getElementById(s + 'Section').classList.add('hidden');
+            });
+            document.getElementById(section + 'Section').classList.remove('hidden');
+            currentSection = section;
+            
+            if (section === 'evaluation') {
+loadCandidates();
+            } else if (section === 'admin') {
+                loadAdminCandidates();
+            } else if (section === 'dashboard') {
+                updateDashboard();
+            }
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Handle position selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[name="positions"]');
+            const positionCount = document.getElementById('positionCount');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checked = document.querySelectorAll('input[name="positions"]:checked');
+                    positionCount.textContent = checked.length;
+                    
+                    if (checked.length > 2) {
+                        this.checked = false;
+                        positionCount.textContent = 2;
+                        showSuccess('Maksimal hanya bisa memilih 2 posisi!');
+                    }
+                });
+            });
+            
+            // Handle essay character count
+            const essayTextarea = document.querySelector('textarea[name="essay"]');
+            if (essayTextarea) {
+                essayTextarea.addEventListener('input', function() {
+                    const remaining = 500 - Math.floor(this.value.length / 6);
+                    document.getElementById('essayCount').textContent = remaining;
+                });
+            }
+        });
+
+        // Automatic scoring system
+        function calculateAutomaticScore(candidate) {
+            let scores = {
+essay: 0,
+                motivation: 0,
+                commitment: 0,
+                readiness: 0,
+                experience: 0
+            };
+
+            // Essay scoring (0-20)
+            if (candidate.essay.length >= 200) scores.essay += 8;
+            if (candidate.essay.length >= 400) scores.essay += 4;
+            if (candidate.essay.toLowerCase().includes('asa jiwa')) scores.essay += 4;
+            if (candidate.essay.toLowerCase().includes('karakter')) scores.essay += 4;
+
+            // Motivation scoring (0-20)
+            if (candidate.motivation.length >= 100) scores.motivation += 8;
+            if (candidate.motivation.length >= 200) scores.motivation += 4;
+            if (candidate.motivation.toLowerCase().includes('berkontribusi')) scores.motivation += 4;
+            if (candidate.motivation.toLowerCase().includes('berkembang')) scores.motivation += 4;
+
+            // Commitment scoring (0-20)
+            if (candidate.commitment.length >= 100) scores.commitment += 8;
+            if (candidate.commitment.length >= 200) scores.commitment += 4;
+            if (candidate.commitment.toLowerCase().includes('komitmen')) scores.commitment += 4;
+            if (candidate.commitment.toLowerCase().includes('waktu')) scores.commitment += 4;
+
+            // Readiness scoring (0-20)
+            if (candidate.readiness.length >= 100) scores.readiness += 8;
+            if (candidate.readiness.length >= 200) scores.readiness += 4;
+            if (candidate.readiness.toLowerCase().includes('siap')) scores.readiness += 4;
+            if (candidate.readiness.toLowerCase().includes('tantangan')) scores.readiness += 4;
+
+            // Experience scoring (0-20)
+            if (candidate.experience && candidate.experience.length > 50) scores.experience += 12;
+            if (candidate.skills && candidate.skills.length > 10) scores.experience += 8;
+
+            return scores;
+        }
+
+        // Handle registration form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const checkedPositions = document.querySelectorAll('input[name="positions"]:checked');
+            if (checkedPositions.length === 0) {
+                showSuccess('Silakan pilih minimal 1 posisi!');
+                return;
+            }
+
+const positions = Array.from(checkedPositions).map(cb => cb.value);
+            
+            const formData = new FormData(this);
+            const candidate = {
+                id: Date.now(),
+                fullName: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                positions: positions,
+                essay: formData.get('essay'),
+                motivation: formData.get('motivation'),
+                commitment: formData.get('commitment'),
+                readiness: formData.get('readiness'),
+                experience: formData.get('experience'),
+                skills: formData.get('skills'),
+                scores: {},
+                totalScore: 0,
+                evaluated: false,
+                status: 'pending', // pending, passed, failed
+                submittedAt: new Date().toISOString()
+            };
+            
+            // Calculate automatic score
+            const autoScores = calculateAutomaticScore(candidate);
+            candidate.scores = autoScores;
+            candidate.totalScore = Object.values(autoScores).reduce((a, b) => a + b, 0);
+            candidate.evaluated = true;
+            
+            candidates.push(candidate);
+            localStorage.setItem('candidates', JSON.stringify(candidates));
+            
+            showSuccess('Pendaftaran berhasil! Sistem telah mengevaluasi berkas Anda secara otomatis.');
+            this.reset();
+            document.getElementById('positionCount').textContent = '0';
+        });
+
+        // Load candidates for evaluation
+        function loadCandidates() {
+            const candidatesList = document.getElementById('candidatesList');
+            candidatesList.innerHTML = '';
+            
+            if (candidates.length === 0) {
+                candidatesList.innerHTML = '<p class="text-center text-gray-500 py-8">Belum ada kandidat yang mendaftar.</p>';
+                return;
+            }
+
+candidates.forEach(candidate => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-lg p-6';
+                
+                // Determine score color
+                let scoreColor = 'bg-red-500';
+                if (candidate.totalScore >= 70) scoreColor = 'bg-green-500';
+                else if (candidate.totalScore >= 50) scoreColor = 'bg-yellow-500';
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold">${candidate.fullName}</h3>
+                            <p class="text-gray-600">${candidate.positions.join(', ')} • ${candidate.email}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="score-circle ${scoreColor}">
+                                ${candidate.totalScore}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-sm ${getStatusClass(candidate.status)}">
+                                ${getStatusText(candidate.status)}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <p class="text-sm text-gray-600 mb-2">Detail Nilai:</p>
+                        <div class="grid grid-cols-5 gap-2 text-xs">
+                            <div class="text-center">
+                                <p class="font-semibold">Essay</p>
+                                <p>${candidate.scores.essay}/20</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-semibold">Motivasi</p>
+                                <p>${candidate.scores.motivation}/20</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-semibold">Komitmen</p>
+                                <p>${candidate.scores.commitment}/20</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-semibold">Kesiapan</p>
+                                <p>${candidate.scores.readiness}/20</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-semibold">Pengalaman</p>
+                                <p>${candidate.scores.experience}/20</p>
+                            </div>
+</div>
+                    </div>
+                    
+                    <div class="mt-4 flex gap-2">
+                        <button onclick="evaluateCandidate(${candidate.id})" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition text-sm">
+                            <i class="fas fa-edit mr-1"></i>Evaluasi Manual
+                        </button>
+                    </div>
+                `;
+                candidatesList.appendChild(card);
+            });
+        }
+
+        // Load admin candidates
+        function loadAdminCandidates() {
+            const adminCandidatesList = document.getElementById('adminCandidatesList');
+            adminCandidatesList.innerHTML = '';
+            
+            let filteredCandidates = candidates;
+            if (currentFilter !== 'all') {
+                filteredCandidates = candidates.filter(c => c.status === currentFilter);
+            }
+            
+            if (filteredCandidates.length === 0) {
+                adminCandidatesList.innerHTML = '<p class="text-center text-gray-500 py-8">Tidak ada kandidat.</p>';
+                return;
+            }
+            
+            filteredCandidates.forEach(candidate => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-lg p-6';
+                
+                // Determine score color
+                let scoreColor = 'bg-red-500';
+                if (candidate.totalScore >= 70) scoreColor = 'bg-green-500';
+                else if (candidate.totalScore >= 50) scoreColor = 'bg-yellow-500';
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold">${candidate.fullName}</h3>
+                            <p class="text-gray-600">${candidate.positions.join(', ')} • ${candidate.email}</p>
+                            <p class="text-sm text-gray-500 mt-1">Daftar: ${new Date(candidate.submittedAt).toLocaleDateString('id-ID')}</p>
+                        </div>
+<div class="flex items-center space-x-3">
+                            <div class="score-circle ${scoreColor}">
+                                ${candidate.totalScore}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-sm ${getStatusClass(candidate.status)}">
+                                ${getStatusText(candidate.status)}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mt-4">
+                        ${candidate.status === 'pending' ? `
+                            <button onclick="updateStatus(${candidate.id}, 'passed')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+                                <i class="fas fa-check mr-1"></i>Lolos Tahap 1
+                            </button>
+                            <button onclick="updateStatus(${candidate.id}, 'failed')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-sm">
+                                <i class="fas fa-times mr-1"></i>Tidak Lolos
+                            </button>
+                        ` : ''}
+                        <button onclick="showDeleteConfirm(${candidate.id})" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition text-sm">
+                            <i class="fas fa-trash mr-1"></i>Hapus
+                        </button>
+                        <button onclick="viewDetails(${candidate.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
+                            <i class="fas fa-eye mr-1"></i>Detail
+                        </button>
+                    </div>
+                `;
+                adminCandidatesList.appendChild(card);
+            });
+        }
+
+        // Filter candidates
+        function filterCandidates(filter) {
+            currentFilter = filter;
+            
+            // Update tab styles
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-purple-600', 'text-white');
+                tab.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-purple-600', 'text-white');
+            
+            loadAdminCandidates();
+        }
+
+        // Update candidate status
+function updateStatus(candidateId, status) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (candidate) {
+                candidate.status = status;
+                localStorage.setItem('candidates', JSON.stringify(candidates));
+                showSuccess(`Status kandidat berhasil diupdate menjadi ${getStatusText(status)}!`);
+                loadAdminCandidates();
+            }
+        }
+
+        // Show delete confirmation
+        function showDeleteConfirm(candidateId) {
+            deleteCandidateId = candidateId;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        // Confirm delete
+        function confirmAction() {
+            if (deleteCandidateId) {
+                candidates = candidates.filter(c => c.id !== deleteCandidateId);
+                localStorage.setItem('candidates', JSON.stringify(candidates));
+                showSuccess('Kandidat berhasil dihapus!');
+                loadAdminCandidates();
+                deleteCandidateId = null;
+            }
+            closeConfirmModal();
+        }
+
+        // Close confirm modal
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        // View candidate details
+        function viewDetails(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-8 max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                    <h3 class="text-2xl font-bold mb-6">Detail Kandidat: ${candidate.fullName}</h3>
+                    <p class="text-gray-600 mb-4">Posisi: ${candidate.positions.join(', ')}</p>
+                    <p class="text-gray-600 mb-4">Email: ${candidate.email}</p>
+                    <p class="text-gray-600 mb-4">Status: <span class="${getStatusClass(candidate.status)} px-2 py-1 rounded text-sm">${getStatusText(candidate.status)}</span></p>
+                    
+                    <div class="space-y-6">
+                        <div>
+ <h4 class="font-semibold mb-2">Essay Pendek</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.essay}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Motivasi</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.motivation}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Komitmen</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.commitment}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Kesiapan</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.readiness}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Pengalaman</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.experience || 'Tidak ada pengalaman'}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Keahlian</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded">${candidate.skills || 'Tidak disebutkan'}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end mt-8">
+                        <button onclick="this.closest('.fixed').remove()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Evaluate candidate
+        function evaluateCandidate(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+
+const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-8 max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                    <h3 class="text-2xl font-bold mb-6">Evaluasi Manual: ${candidate.fullName}</h3>
+                    <p class="text-gray-600 mb-4">Posisi: ${candidate.positions.join(', ')}</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">Essay Pendek (Nilai Otomatis: ${candidate.scores.essay}/20)</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded mb-2">${candidate.essay}</p>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-sm text-gray-500 mr-2">Nilai Manual:</span>
+                                ${createStarRating('essay', candidate.scores.essay / 4)}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Motivasi (Nilai Otomatis: ${candidate.scores.motivation}/20)</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded mb-2">${candidate.motivation}</p>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-sm text-gray-500 mr-2">Nilai Manual:</span>
+                                ${createStarRating('motivation', candidate.scores.motivation / 4)}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Komitmen (Nilai Otomatis: ${candidate.scores.commitment}/20)</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded mb-2">${candidate.commitment}</p>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-sm text-gray-500 mr-2">Nilai Manual:</span>
+                                ${createStarRating('commitment', candidate.scores.commitment / 4)}
+                            </div>
+                        </div>
+                        
+                        <div>
+<h4 class="font-semibold mb-2">Kesiapan (Nilai Otomatis: ${candidate.scores.readiness}/20)</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded mb-2">${candidate.readiness}</p>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-sm text-gray-500 mr-2">Nilai Manual:</span>
+                                ${createStarRating('readiness', candidate.scores.readiness / 4)}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-2">Pengalaman (Nilai Otomatis: ${candidate.scores.experience}/20)</h4>
+                            <p class="text-gray-600 bg-gray-50 p-3 rounded mb-2">${candidate.experience || 'Tidak ada pengalaman'}</p>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-sm text-gray-500 mr-2">Nilai Manual:</span>
+                                ${createStarRating('experience', candidate.scores.experience / 4)}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4 mt-8">
+                        <button onclick="closeEvaluationModal()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            Batal
+                        </button>
+                        <button onclick="saveEvaluation(${candidate.id})" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                            Simpan Evaluasi Manual
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Create star rating with pre-selected value
+        function createStarRating(category, preSelected = 0) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                const activeClass = i <= preSelected ? 'active' : '';
+                stars += `<i class="fas fa-star star-rating ${activeClass}" data-category="${category}" data-value="${i}"></i>`;
+            }
+            return stars;
+        }
+
+        // Handle star rating clicks
+document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('star-rating')) {
+                const category = e.target.dataset.category;
+                const value = parseInt(e.target.dataset.value);
+                const stars = e.target.parentElement.querySelectorAll('.star-rating');
+                
+                stars.forEach((star, index) => {
+                    if (index < value) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+                
+                // Store the rating
+                if (!window.evaluationScores) {
+                    window.evaluationScores = {};
+                }
+                window.evaluationScores[category] = value * 4; // Convert to 20-point scale
+            }
+        });
+
+        // Save evaluation
+        function saveEvaluation(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (!candidate || !window.evaluationScores) return;
+            
+            candidate.scores = window.evaluationScores;
+            candidate.totalScore = Object.values(window.evaluationScores).reduce((a, b) => a + b, 0);
+            candidate.evaluated = true;
+            
+            localStorage.setItem('candidates', JSON.stringify(candidates));
+            closeEvaluationModal();
+            showSuccess('Evaluasi manual berhasil disimpan!');
+            loadCandidates();
+        }
+
+        // Close evaluation modal
+        function closeEvaluationModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+            window.evaluationScores = null;
+        }
+
+        // Get status class
+        function getStatusClass(status) {
+            switch(status) {
+case 'passed': return 'bg-green-100 text-green-800';
+                case 'failed': return 'bg-red-100 text-red-800';
+                default: return 'bg-orange-100 text-orange-800';
+            }
+        }
+
+        // Get status text
+        function getStatusText(status) {
+            switch(status) {
+                case 'passed': return 'Lolos Tahap 1';
+                case 'failed': return 'Tidak Lolos';
+                default: return 'Menunggu';
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const total = candidates.length;
+            const evaluated = candidates.filter(c => c.evaluated).length;
+            const passed = candidates.filter(c => c.status === 'passed').length;
+            const failed = candidates.filter(c => c.status === 'failed').length;
+            
+            document.getElementById('totalCandidates').textContent = total;
+            document.getElementById('evaluatedCandidates').textContent = evaluated;
+            document.getElementById('passedCandidates').textContent = passed;
+            document.getElementById('failedCandidates').textContent = failed;
+            
+            // Calculate average score
+            if (evaluated > 0) {
+                const totalScore = candidates.filter(c => c.evaluated).reduce((sum, c) => sum + c.totalScore, 0);
+                const average = (totalScore / evaluated).toFixed(1);
+                document.getElementById('averageScore').textContent = average;
+            }
+            
+            // Update progress bar
+            const progress = total > 0 ? (evaluated / total) * 100 : 0;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '%';
+            
+            // Load top candidates
+            loadTopCandidates();
+        }
+
+        // Load top candidates
+        function loadTopCandidates() {
+            const topCandidates = candidates
+                .filter(c => c.evaluated)
+                .sort((a, b) => b.totalScore - a.totalScore)
+                .slice(0, 5);
+
+const container = document.getElementById('topCandidates');
+            container.innerHTML = '';
+            
+            if (topCandidates.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">Belum ada kandidat yang dievaluasi.</p>';
+                return;
+            }
+            
+            topCandidates.forEach((candidate, index) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg';
+                item.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <span class="text-2xl font-bold text-purple-600">#${index + 1}</span>
+                        <div>
+                            <p class="font-semibold">${candidate.fullName}</p>
+                            <p class="text-sm text-gray-600">${candidate.positions.join(', ')}</p>
+                            <span class="${getStatusClass(candidate.status)} px-2 py-1 rounded text-xs mt-1 inline-block">${getStatusText(candidate.status)}</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-purple-600">${candidate.totalScore}</p>
+                        <p class="text-sm text-gray-500">dari 100</p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Show success modal
+        function showSuccess(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            if (currentSection === 'register') {
+                showSection('home');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load some sample data if no candidates exist
+            if (candidates.length === 0) {
+                const sampleCandidates = [
+                    {
+id: 1,
+                        fullName: 'Ahmad Rizki',
+                        email: 'ahmad@example.com',
+                        phone: '081234567890',
+                        positions: ['Public Relations & Media', 'Program & Edukasi'],
+                        essay: 'ASA Jiwa memainkan peran penting dalam membentuk karakter mahasiswa melalui berbagai kegiatan yang bermanfaat. Organisasi ini tidak hanya mengajarkan tentang kepemimpinan, tetapi juga tentang nilai-nilai sosial dan kepedulian terhadap sesama. Dengan bergabung di ASA Jiwa, mahasiswa dapat mengembangkan soft skill yang sangat penting untuk masa depan mereka.',
+                        motivation: 'Saya ingin berkontribusi lebih dalam mengembangkan organisasi dan membantu teman-teman mahasiswa lainnya untuk berkembang bersama ASA Jiwa.',
+                        commitment: 'Saya akan menjaga komitmen dengan mengatur waktu dengan baik dan selalu hadir dalam setiap kegiatan yang diadakan.',
+                        readiness: 'Saya siap menghadapi tantangan dengan persiapan matang dan mental yang kuat.',
+                        experience: 'Pernah menjadi ketua himpunan di SMA dan aktif dalam berbagai kegiatan sosial.',
+                        skills: 'Leadership, Public Speaking, Manajemen Event',
+                        scores: { essay: 16, motivation: 18, commitment: 17, readiness: 19, experience: 15 },
+                        totalScore: 85,
+                        evaluated: true,
+                        status: 'passed',
+                        submittedAt: new Date().toISOString()
+},
+                    {
+                        id: 2,
+                        fullName: 'Siti Nurhaliza',
+                        email: 'siti@example.com',
+                        phone: '082345678901',
+                        positions: ['Kreatif & Desain', 'Fundraising & Kemitraan'],
+                        essay: 'Organisasi ASA Jiwa adalah wadah untuk mengembangkan soft skill mahasiswa. Melalui berbagai program yang diadakan, mahasiswa dapat belajar tentang teamwork, leadership, dan berbagai keterampilan lain yang penting untuk dunia kerja.',
+                        motivation: 'Motivasi saya adalah ingin belajar dan berkembang bersama teman-teman di ASA Jiwa.',
+                        commitment: 'Saya berkomitmen untuk selalu hadir dan aktif dalam setiap kegiatan.',
+                        readiness: 'Dengan pengalaman sebelumnya, saya siap menghadapi tantangan.',
+                        experience: 'Aktif di OSIS sebagai sekretaris dan pernah mengikuti lomba desain poster.',
+                        skills: 'Administrasi, Komunikasi, Desain Grafis',
+                        scores: { essay: 14, motivation: 16, commitment: 15, readiness: 16, experience: 12 },
+                        totalScore: 73,
+                        evaluated: true,
+                        status: 'pending',
+                        submittedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        fullName: 'Budi Santoso',
+                        email: 'budi@example.com',
+                        phone: '083456789012',
+                        positions: ['Volunteer & Relawan'],
+                        essay: 'Saya tertarik dengan ASA Jiwa karena ingin membantu sesama.',
+                        motivation: 'Ingin membantu',
+                        commitment: 'Akan komit',
+                        readiness: 'Siap',
+                        experience: 'Belum ada',
+                        skills: '',
+                        scores: { essay: 4, motivation: 4, commitment: 4, readiness: 4, experience: 0 },
+                        totalScore: 16,
+                        evaluated: true,
+                        status: 'failed',
+                        submittedAt: new Date().toISOString()
+                    }
+                ];
+                candidates = sampleCandidates;
+                localStorage.setItem('candidates', JSON.stringify(candidates));
+            }
+        });
+    </script>
+</body>
+</html>
